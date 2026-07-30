@@ -52,8 +52,8 @@ export function LatestMatches() {
           <SectionHeader
             eyebrow="Matchday"
             title="Latest Results"
-            href="/schedule"
-            linkLabel="Full schedule"
+            href="/matches"
+            linkLabel="All matches"
           />
         </Reveal>
         <div className="grid gap-4 md:grid-cols-3">
@@ -79,8 +79,8 @@ export function TopScorers() {
           <SectionHeader
             eyebrow="Golden Boot Race"
             title="Top Scorers"
-            href="/stats"
-            linkLabel="All stats"
+            href="/boot"
+            linkLabel="Golden boot"
           />
         </Reveal>
         <div className="flex flex-col">

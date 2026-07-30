@@ -6,12 +6,12 @@ import { getTeam, matches, players } from '@/lib/data'
 import { computeStandings } from '@/lib/standings'
 
 export const metadata: Metadata = {
-  title: 'Statistics',
+  title: 'Golden Boot',
   description:
-    'Volta Cup tournament statistics — goals, assists, saves and team performance charts.',
+    'RYSE Futsal Challenge — Chapter II golden boot race and tournament statistics — goals, assists, saves and team performance charts.',
 }
 
-export default function StatsPage() {
+export default function BootPage() {
   const finished = matches.filter((m) => m.status === 'finished')
   const totalGoals = finished.reduce(
     (sum, m) => sum + (m.homeScore ?? 0) + (m.awayScore ?? 0),
@@ -40,9 +40,9 @@ export default function StatsPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Numbers Don't Blink"
-        title="Statistics"
-        description="Every goal, assist and save from the group stage — visualized."
+        eyebrow="Golden Boot Race"
+        title="The Boot"
+        description="The race for the golden boot, plus every goal, assist and save from the group stage — visualized."
       />
       <div className="mx-auto flex max-w-6xl flex-col gap-12 px-4 py-12 md:px-6 md:py-16">
         <section aria-label="Tournament highlights" className="grid grid-cols-2 gap-3 md:grid-cols-4">

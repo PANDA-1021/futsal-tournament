@@ -1,14 +1,20 @@
 import { Analytics } from '@vercel/analytics/next'
 import type { Metadata, Viewport } from 'next'
-import { Archivo, Geist_Mono } from 'next/font/google'
-import { ThemeProvider } from '@/components/theme-provider'
+import { Bebas_Neue, Inter, Geist_Mono } from 'next/font/google'
 import { SiteNav } from '@/components/site-nav'
 import { SiteFooter } from '@/components/site-footer'
 import './globals.css'
 
-const archivo = Archivo({
+const inter = Inter({
   subsets: ['latin'],
-  variable: '--font-archivo',
+  variable: '--font-inter',
+  display: 'swap',
+})
+
+const bebas = Bebas_Neue({
+  subsets: ['latin'],
+  weight: '400',
+  variable: '--font-bebas',
   display: 'swap',
 })
 
@@ -19,52 +25,32 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://voltacup.vercel.app'),
+  metadataBase: new URL('https://ryse-futsal.vercel.app'),
   title: {
-    default: 'VOLTA CUP — Winter Futsal Invitational',
-    template: '%s — VOLTA CUP',
+    default: 'RYSE FUTSAL CHALLENGE — Chapter II',
+    template: '%s — RFC · II',
   },
   description:
-    'Eight clubs. One court. The Volta Cup is the winter futsal invitational — live fixtures, standings, player stats and more.',
+    'RYSE FUTSAL CHALLENGE — Chapter II. Where esports intensity meets football culture. Live matches, the table, teams, the golden boot race and more.',
   openGraph: {
-    title: 'VOLTA CUP — Winter Futsal Invitational',
+    title: 'RYSE FUTSAL CHALLENGE — Chapter II',
     description:
-      'Eight clubs. One court. Live fixtures, standings and player stats from the winter futsal invitational.',
+      'Where esports intensity meets football culture. Live matches, the table, teams and the golden boot race.',
     type: 'website',
-    siteName: 'Volta Cup',
+    siteName: 'RYSE FUTSAL CHALLENGE',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'VOLTA CUP — Winter Futsal Invitational',
+    title: 'RYSE FUTSAL CHALLENGE — Chapter II',
     description:
-      'Eight clubs. One court. Live fixtures, standings and player stats.',
+      'Where esports intensity meets football culture. Live matches, the table, teams and the golden boot race.',
   },
   generator: 'v0.app',
-  icons: {
-    icon: [
-      {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
-      },
-    ],
-    apple: '/apple-icon.png',
-  },
 }
 
 export const viewport: Viewport = {
-  colorScheme: 'light dark',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#f7f6f4' },
-    { media: '(prefers-color-scheme: dark)', color: '#101116' },
-  ],
+  colorScheme: 'dark',
+  themeColor: '#0a0a0a',
 }
 
 export default function RootLayout({
@@ -75,22 +61,15 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`bg-background ${archivo.variable} ${geistMono.variable}`}
+      className={`dark bg-background ${inter.variable} ${bebas.variable} ${geistMono.variable}`}
       suppressHydrationWarning
     >
       <body className="font-sans antialiased">
-        <ThemeProvider
-          attribute="class"
-          defaultTheme="dark"
-          enableSystem
-          disableTransitionOnChange
-        >
-          <div className="flex min-h-svh flex-col">
-            <SiteNav />
-            <main className="flex-1">{children}</main>
-            <SiteFooter />
-          </div>
-        </ThemeProvider>
+        <div className="flex min-h-svh flex-col">
+          <SiteNav />
+          <main className="flex-1">{children}</main>
+          <SiteFooter />
+        </div>
         {process.env.NODE_ENV === 'production' && <Analytics />}
       </body>
     </html>
